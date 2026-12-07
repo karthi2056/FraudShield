@@ -1,16 +1,48 @@
-# React + Vite
+# FraudShield
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Intelligent Transaction Risk Monitoring System
 
-Currently, two official plugins are available:
+## About
+FraudShield is a React dashboard designed to monitor financial
+transactions and identify suspicious activities.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- Responsive dashboard
+- Transaction monitoring
+- Fraud alert display
+- Risk overview
+- Customer search
+- Reusable React components
 
-## React Compiler
+## Technologies
+- React.js
+- JavaScript
+- Tailwind CSS
+- Vite
+- Express and MongoDB
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Roles and AI task summaries
 
-## Expanding the ESLint configuration
+New public registrations are assigned the `member` role. Members can create,
+view, edit, delete, attach files to, and summarize their own tasks. Admins can
+manage users and tasks across the application. User management is available
+through the authenticated `/api/users` endpoints and is restricted to admins.
+Members have read-only access to transactions; only admins can create, edit, or
+delete them.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+To promote the first account, set its role directly in MongoDB using a trusted
+administrative connection:
+
+```js
+db.users.updateOne({ email: "admin@example.com" }, { $set: { role: "admin" } })
+```
+
+Configure `OPENAI_API_KEY` in the backend environment to enable task summaries.
+Optionally set `OPENAI_MODEL` (defaults to `gpt-4o-mini`). The backend keeps the
+provider key private and limits each authenticated user to five summary requests
+per 15 minutes per server process.
+
+## Run Project
+
+npm install
+npm run dev
