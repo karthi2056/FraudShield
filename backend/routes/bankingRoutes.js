@@ -1,15 +1,12 @@
-const express = require('express');
-const authMiddleware = require('../middleware/authMiddleware');
-const requireRole = require('../middleware/requireRole');
-const {
-    getOwnAccount,
-    getBalance,
-    getOwnUpi,
-    verifyRecipient,
-    addBeneficiary,
-    getBeneficiaries,
-    removeBeneficiary
-} = require('../controllers/bankingController');
+import express from "express";
+import authMiddleware from "../middleware/authMiddleware.js";
+import requireRole from "../middleware/requireRole.js";
+import { getOwnAccount, getBalance, getOwnUpi, verifyRecipient, addBeneficiary, getBeneficiaries, removeBeneficiary } from "../controllers/bankingController.js";
+
+
+
+
+
 
 const router = express.Router();
 
@@ -23,4 +20,4 @@ router.post('/beneficiaries', addBeneficiary);
 router.get('/beneficiaries', getBeneficiaries);
 router.delete('/beneficiaries/:id', removeBeneficiary);
 
-module.exports = router;
+export default router;

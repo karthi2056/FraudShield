@@ -1,10 +1,18 @@
-require('dotenv').config();
+import 'dotenv/config';
+import crypto from "crypto";
+import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
+import { fileURLToPath } from 'node:url';
+import User from "../models/User.js";
+import BankAccount from "../models/BankAccount.js";
 
-const crypto = require('crypto');
-const mongoose = require('mongoose');
-const bcrypt = require('bcryptjs');
-const User = require('../models/User');
-const BankAccount = require('../models/BankAccount');
+
+
+
+
+
+
+
 
 const demoCustomers = [
     {
@@ -126,11 +134,11 @@ const run = async () => {
     }
 };
 
-if (require.main === module) {
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
     run().catch((error) => {
         console.error(`Demo customer seeding failed: ${error.message}`);
         process.exitCode = 1;
     });
 }
 
-module.exports = seedDemoCustomers;
+export default seedDemoCustomers;

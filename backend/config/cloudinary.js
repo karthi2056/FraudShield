@@ -1,5 +1,7 @@
+import _cloudinaryPackage from "cloudinary";
 
-const cloudinary = require('cloudinary').v2;
+
+const cloudinary = _cloudinaryPackage.v2;
 
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -8,4 +10,4 @@ cloudinary.config({
     secure: true
 });
 
-module.exports = cloudinary;
+export default cloudinary;

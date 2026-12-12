@@ -1,6 +1,10 @@
-const mongoose = require('mongoose');
-const BankAccount = require('../models/BankAccount');
-const Beneficiary = require('../models/Beneficiary');
+import mongoose from "mongoose";
+import BankAccount from "../models/BankAccount.js";
+import Beneficiary from "../models/Beneficiary.js";
+
+
+
+
 
 const getOwnAccount = async (req, res, next) => {
     try {
@@ -190,7 +194,8 @@ const removeBeneficiary = async (req, res, next) => {
     }
 };
 
-module.exports = {
+export { getOwnAccount, getBalance, getOwnUpi, verifyRecipient, addBeneficiary, getBeneficiaries, removeBeneficiary };
+export default {
     getOwnAccount,
     getBalance,
     getOwnUpi,

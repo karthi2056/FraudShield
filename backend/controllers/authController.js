@@ -1,9 +1,15 @@
+import User from "../models/User.js";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import logger from "../config/logger.js";
+import { createAccountForUser } from "../services/bankAccountService.js";
 
-const User = require('../models/User');
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-const logger = require('../config/logger');
-const { createAccountForUser } = require('../services/bankAccountService');
+
+
+
+
+
+
 
 const cookieOptions = {
     httpOnly: true,
@@ -177,7 +183,8 @@ const getProfile = async (req, res, next) => {
     }
 };
 
-module.exports = {
+export { register, login, staffLogin, adminLogin, logout, getProfile };
+export default {
     register,
     login,
     staffLogin,

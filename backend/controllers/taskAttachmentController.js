@@ -1,6 +1,9 @@
+import Task from "../models/Task.js";
+import cloudinary from "../config/cloudinary.js";
 
-const Task = require('../models/Task');
-const cloudinary = require('../config/cloudinary');
+
+
+
 
 const uploadTaskAttachment = async (req, res, next) => {
     try {
@@ -61,4 +64,5 @@ const uploadTaskAttachment = async (req, res, next) => {
     }
 };
 
-module.exports = { uploadTaskAttachment };
+export { uploadTaskAttachment };
+export default { uploadTaskAttachment };

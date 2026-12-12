@@ -33,4 +33,4 @@ const aiRateLimit = (req, res, next) => {
     return next();
 };
 
-module.exports = aiRateLimit;
+export default aiRateLimit;

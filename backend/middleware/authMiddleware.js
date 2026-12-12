@@ -1,6 +1,9 @@
+import jwt from "jsonwebtoken";
+import User from "../models/User.js";
 
-const jwt = require('jsonwebtoken');
-const User = require('../models/User');
+
+
+
 
 const authMiddleware = async (req, res, next) => {
     let decoded;
@@ -45,4 +48,4 @@ const authMiddleware = async (req, res, next) => {
     }
 };
 
-module.exports = authMiddleware;
+export default authMiddleware;

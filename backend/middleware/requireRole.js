@@ -9,4 +9,4 @@ const requireRole = (...roles) => (req, res, next) => {
     return next();
 };
 
-module.exports = requireRole;
+export default requireRole;

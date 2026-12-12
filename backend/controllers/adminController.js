@@ -1,8 +1,14 @@
-const mongoose = require('mongoose');
-const User = require('../models/User');
-const BankAccount = require('../models/BankAccount');
-const Transaction = require('../models/Transaction');
-const FraudAlert = require('../models/FraudAlert');
+import mongoose from "mongoose";
+import User from "../models/User.js";
+import BankAccount from "../models/BankAccount.js";
+import Transaction from "../models/Transaction.js";
+import FraudAlert from "../models/FraudAlert.js";
+
+
+
+
+
+
 
 const getDashboard = async (req, res, next) => {
     try {
@@ -126,7 +132,8 @@ const getTransactions = async (req, res, next) => {
     }
 };
 
-module.exports = {
+export { getDashboard, getCustomers, getAccounts, getTransactions };
+export default {
     getDashboard,
     getCustomers,
     getAccounts,

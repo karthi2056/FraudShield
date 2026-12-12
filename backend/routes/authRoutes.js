@@ -1,18 +1,16 @@
+import express from "express";
+import { register, login, staffLogin, adminLogin, logout, getProfile } from "../controllers/authController.js";
+import authMiddleware from "../middleware/authMiddleware.js";
+import validateRegistration from "../middleware/validateRegistration.js";
 
-const express = require('express');
+
+
 const router = express.Router();
 
-const {
-    register,
-    login,
-    staffLogin,
-    adminLogin,
-    logout,
-    getProfile
-} = require('../controllers/authController');
 
-const authMiddleware = require('../middleware/authMiddleware');
-const validateRegistration = require('../middleware/validateRegistration');
+
+
+
 
 router.post('/register', validateRegistration, register);
 router.post('/login', login);
@@ -21,4 +19,4 @@ router.post('/admin/login', adminLogin);
 router.post('/logout', logout);
 router.get('/me', authMiddleware, getProfile);
 
-module.exports = router;
+export default router;

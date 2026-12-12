@@ -1,8 +1,14 @@
-const express = require('express');
-const Activity = require('../models/Activity');
-const ChatMessage = require('../models/ChatMessage');
-const authMiddleware = require('../middleware/authMiddleware');
-const requireRole = require('../middleware/requireRole');
+import express from "express";
+import Activity from "../models/Activity.js";
+import ChatMessage from "../models/ChatMessage.js";
+import authMiddleware from "../middleware/authMiddleware.js";
+import requireRole from "../middleware/requireRole.js";
+
+
+
+
+
+
 
 const router = express.Router();
 
@@ -34,4 +40,4 @@ router.get('/messages', async (req, res, next) => {
     }
 });
 
-module.exports = router;
+export default router;

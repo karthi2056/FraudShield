@@ -1,4 +1,6 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
+
+
 
 const chatMessageSchema = new mongoose.Schema({
     authorId: {
@@ -19,4 +21,4 @@ const chatMessageSchema = new mongoose.Schema({
 
 chatMessageSchema.index({ createdAt: -1 });
 
-module.exports = mongoose.model('ChatMessage', chatMessageSchema);
+export default mongoose.model('ChatMessage', chatMessageSchema);

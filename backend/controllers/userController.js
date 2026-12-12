@@ -1,7 +1,10 @@
-const User = require('../models/User');
-const bcrypt = require('bcryptjs');
+import User from "../models/User.js";
+import bcrypt from "bcryptjs";
 
-exports.createUser = async (req, res, next) => {
+
+
+
+export const createUser = async (req, res, next) => {
     try {
         const password = await bcrypt.hash(req.body.password, 10);
         const user = await User.create({
@@ -22,7 +25,7 @@ exports.createUser = async (req, res, next) => {
     }
 };
 
-exports.getUsers = async (req, res, next) => {
+export const getUsers = async (req, res, next) => {
     try {
         const users = await User.find().select('-password');
         res.status(200).json(users);
@@ -31,7 +34,7 @@ exports.getUsers = async (req, res, next) => {
     }
 };
 
-exports.getUserById = async (req, res, next) => {
+export const getUserById = async (req, res, next) => {
     try {
         const user = await User.findById(req.params.id).select('-password');
 
@@ -45,7 +48,7 @@ exports.getUserById = async (req, res, next) => {
     }
 };
 
-exports.updateUser = async (req, res, next) => {
+export const updateUser = async (req, res, next) => {
     try {
         const user = await User.findByIdAndUpdate(
             req.params.id,
@@ -74,7 +77,7 @@ exports.updateUser = async (req, res, next) => {
 };
 
 // DELETE user
-exports.deleteUser = async (req, res, next) => {
+export const deleteUser = async (req, res, next) => {
     try {
         const user = await User.findByIdAndDelete(req.params.id);
 
@@ -86,4 +89,12 @@ exports.deleteUser = async (req, res, next) => {
     } catch (error) {
         next(error);
     }
+};
+
+export default {
+    createUser,
+    getUsers,
+    getUserById,
+    updateUser,
+    deleteUser
 };

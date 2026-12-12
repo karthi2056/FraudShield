@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
 
 const auditLogSchema = new mongoose.Schema({
     actor: {
@@ -29,4 +29,4 @@ const auditLogSchema = new mongoose.Schema({
 auditLogSchema.index({ createdAt: -1 });
 auditLogSchema.index({ actor: 1, createdAt: -1 });
 
-module.exports = mongoose.model('AuditLog', auditLogSchema);
+export default mongoose.model("AuditLog", auditLogSchema);

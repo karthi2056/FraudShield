@@ -1,8 +1,10 @@
+import getAiProviderConfig from "../config/ai.js";
+
 const MAX_MESSAGES = 10;
 const MAX_MESSAGE_LENGTH = 2000;
-const getAiProviderConfig = require('../config/ai');
 
-exports.getHelp = async (req, res, next) => {
+
+export const getHelp = async (req, res, next) => {
     const { messages } = req.body || {};
 
     if (
@@ -122,3 +124,5 @@ exports.getHelp = async (req, res, next) => {
 
     return res.status(200).json({ success: true, reply });
 };
+
+export default { getHelp };

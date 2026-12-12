@@ -1,4 +1,6 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
+
+
 
 const idempotencyRecordSchema = new mongoose.Schema({
     user: {
@@ -26,4 +28,4 @@ const idempotencyRecordSchema = new mongoose.Schema({
 
 idempotencyRecordSchema.index({ user: 1, key: 1 }, { unique: true });
 
-module.exports = mongoose.model('IdempotencyRecord', idempotencyRecordSchema);
+export default mongoose.model('IdempotencyRecord', idempotencyRecordSchema);

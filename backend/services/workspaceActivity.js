@@ -1,6 +1,10 @@
-const mongoose = require('mongoose');
-const Activity = require('../models/Activity');
-const logger = require('../config/logger');
+import mongoose from "mongoose";
+import Activity from "../models/Activity.js";
+import logger from "../config/logger.js";
+
+
+
+
 
 const WORKSPACE_ROOM = 'workspace:default';
 
@@ -37,7 +41,8 @@ const recordWorkspaceActivity = async (req, action, summary) => {
     }
 };
 
-module.exports = {
+export { WORKSPACE_ROOM, recordWorkspaceActivity };
+export default {
     WORKSPACE_ROOM,
     recordWorkspaceActivity
 };

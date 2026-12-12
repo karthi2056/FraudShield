@@ -1,6 +1,10 @@
-const express = require('express');
-const authMiddleware = require('../middleware/authMiddleware');
-const requireRole = require('../middleware/requireRole');
+import express from "express";
+import authMiddleware from "../middleware/authMiddleware.js";
+import requireRole from "../middleware/requireRole.js";
+
+
+
+
 
 const router = express.Router();
 
@@ -18,4 +22,4 @@ router.get('/manager/dashboard', authMiddleware, requireRole('manager'), (req, r
     });
 });
 
-module.exports = router;
+export default router;

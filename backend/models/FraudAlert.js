@@ -1,4 +1,6 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
+
+
 
 const fraudAlertSchema = new mongoose.Schema({
     alertId: {
@@ -61,4 +63,4 @@ const fraudAlertSchema = new mongoose.Schema({
 
 fraudAlertSchema.index({ status: 1, createdAt: -1 });
 
-module.exports = mongoose.model('FraudAlert', fraudAlertSchema);
+export default mongoose.model('FraudAlert', fraudAlertSchema);

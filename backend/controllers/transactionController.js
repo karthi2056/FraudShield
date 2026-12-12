@@ -1,7 +1,11 @@
+import mongoose from "mongoose";
+import Transaction from "../models/Transaction.js";
+import { recordWorkspaceActivity } from "../services/workspaceActivity.js";
 
-const mongoose = require('mongoose');
-const Transaction = require('../models/Transaction');
-const { recordWorkspaceActivity } = require('../services/workspaceActivity');
+
+
+
+
 
 const createTransaction = async (req, res, next) => {
     try {
@@ -90,7 +94,8 @@ const deleteTransaction = async (req, res, next) => {
     }
 };
 
-module.exports = {
+export { createTransaction, getTransactions, updateTransaction, deleteTransaction };
+export default {
     createTransaction,
     getTransactions,
     updateTransaction,

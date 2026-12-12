@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
 
 const beneficiarySchema = new mongoose.Schema({
     owner: {
@@ -22,4 +22,4 @@ const beneficiarySchema = new mongoose.Schema({
 
 beneficiarySchema.index({ owner: 1, account: 1 }, { unique: true });
 
-module.exports = mongoose.model('Beneficiary', beneficiarySchema);
+export default mongoose.model("Beneficiary", beneficiarySchema);

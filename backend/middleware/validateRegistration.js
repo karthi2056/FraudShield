@@ -62,4 +62,4 @@ const validateRegistration = (req, res, next) => {
     return next();
 };
 
-module.exports = validateRegistration;
+export default validateRegistration;

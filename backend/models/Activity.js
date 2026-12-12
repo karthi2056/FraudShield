@@ -1,4 +1,6 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
+
+
 
 const activitySchema = new mongoose.Schema({
     actorId: {
@@ -22,4 +24,4 @@ const activitySchema = new mongoose.Schema({
 
 activitySchema.index({ createdAt: -1 });
 
-module.exports = mongoose.model('Activity', activitySchema);
+export default mongoose.model('Activity', activitySchema);

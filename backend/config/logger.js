@@ -1,6 +1,12 @@
-const fs = require('fs');
-const path = require('path');
-const winston = require('winston');
+import fs from "fs";
+import path from "path";
+import winston from "winston";
+import { fileURLToPath } from 'node:url';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+
+
+
 
 const logDirectory = path.join(__dirname, '..', 'logs');
 fs.mkdirSync(logDirectory, { recursive: true });
@@ -26,4 +32,4 @@ const logger = winston.createLogger({
     ]
 });
 
-module.exports = logger;
+export default logger;

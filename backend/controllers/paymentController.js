@@ -1,4 +1,7 @@
-const { sendPayment, parseAmountPaise } = require('../services/paymentService');
+import { sendPayment, parseAmountPaise } from "../services/paymentService.js";
+import { verifyRecipient } from "./bankingController.js";
+
+
 
 const sendMoney = async (req, res, next) => {
     try {
@@ -52,8 +55,9 @@ const verifyQr = async (req, res, next) => {
         : payload;
 
     req.params.upiId = encodeURIComponent(upiId);
-    const { verifyRecipient } = require('./bankingController');
+
     return verifyRecipient(req, res, next);
 };
 
-module.exports = { sendMoney, verifyQr };
+export { sendMoney, verifyQr };
+export default { sendMoney, verifyQr };

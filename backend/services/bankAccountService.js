@@ -1,5 +1,8 @@
-const crypto = require('crypto');
-const BankAccount = require('../models/BankAccount');
+import crypto from "crypto";
+import BankAccount from "../models/BankAccount.js";
+
+
+
 
 const randomDigits = (length) => {
     let value = '';
@@ -44,4 +47,5 @@ const createAccountForUser = async (user) => {
     throw new Error('Unable to generate a unique demo bank account');
 };
 
-module.exports = { createAccountForUser };
+export { createAccountForUser };
+export default { createAccountForUser };

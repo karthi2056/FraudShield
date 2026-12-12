@@ -1,23 +1,41 @@
+import express from "express";
+import helmet from "helmet";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import authRoutes from "./routes/authRoutes.js";
+import transactionRoutes from "./routes/transactionRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+import taskRoutes from "./routes/taskRoutes.js";
+import aiRoutes from "./routes/aiRoutes.js";
+import workspaceRoutes from "./routes/workspaceRoutes.js";
+import bankingRoutes from "./routes/bankingRoutes.js";
+import paymentRoutes from "./routes/paymentRoutes.js";
+import fraudRoutes from "./routes/fraudRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
+import staffRoutes from "./routes/staffRoutes.js";
+import errorMiddleware from "./middleware/errorMiddleware.js";
+import clientOrigins from "./config/clientOrigins.js";
 
-const express = require('express');
-const helmet = require('helmet');
-const cors = require('cors');
-const cookieParser = require('cookie-parser');
 
-const authRoutes = require('./routes/authRoutes');
-const transactionRoutes = require('./routes/transactionRoutes');
-const userRoutes = require('./routes/userRoutes');
-const taskRoutes = require('./routes/taskRoutes');
-const aiRoutes = require('./routes/aiRoutes');
-const workspaceRoutes = require('./routes/workspaceRoutes');
-const bankingRoutes = require('./routes/bankingRoutes');
-const paymentRoutes = require('./routes/paymentRoutes');
-const fraudRoutes = require('./routes/fraudRoutes');
-const adminRoutes = require('./routes/adminRoutes');
-const staffRoutes = require('./routes/staffRoutes');
 
-const errorMiddleware = require('./middleware/errorMiddleware');
-const clientOrigins = require('./config/clientOrigins');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 const app = express();
 
@@ -66,4 +84,4 @@ app.use((req, res, next) => {
 
 app.use(errorMiddleware);
 
-module.exports = app;
+export default app;

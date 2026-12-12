@@ -1,8 +1,12 @@
-const Task = require('../models/Task');
-const getAiProviderConfig = require('../config/ai');
-const { recordWorkspaceActivity } = require('../services/workspaceActivity');
+import Task from "../models/Task.js";
+import getAiProviderConfig from "../config/ai.js";
+import { recordWorkspaceActivity } from "../services/workspaceActivity.js";
 
-exports.createTask = async (req, res, next) => {
+
+
+
+
+export const createTask = async (req, res, next) => {
     try {
         const task = await Task.create({
             title: req.body.title,
@@ -23,7 +27,7 @@ exports.createTask = async (req, res, next) => {
     }
 };
 
-exports.getTasks = async (req, res, next) => {
+export const getTasks = async (req, res, next) => {
     try {
         const filter = req.user.role === 'admin'
             ? {}
@@ -35,7 +39,7 @@ exports.getTasks = async (req, res, next) => {
     }
 };
 
-exports.updateTask = async (req, res, next) => {
+export const updateTask = async (req, res, next) => {
     try {
         const filter = { _id: req.params.id };
 
@@ -66,7 +70,7 @@ exports.updateTask = async (req, res, next) => {
     }
 };
 
-exports.deleteTask = async (req, res, next) => {
+export const deleteTask = async (req, res, next) => {
     try {
         const filter = { _id: req.params.id };
 
@@ -88,7 +92,7 @@ exports.deleteTask = async (req, res, next) => {
     }
 };
 
-exports.summarizeTask = async (req, res, next) => {
+export const summarizeTask = async (req, res, next) => {
     try {
         const filter = { _id: req.params.id };
 
@@ -169,4 +173,12 @@ exports.summarizeTask = async (req, res, next) => {
     } catch (error) {
         return next(error);
     }
+};
+
+export default {
+    createTask,
+    getTasks,
+    updateTask,
+    deleteTask,
+    summarizeTask
 };

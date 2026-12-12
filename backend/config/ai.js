@@ -20,4 +20,4 @@ const getAiProviderConfig = () => {
     return null;
 };
 
-module.exports = getAiProviderConfig;
+export default getAiProviderConfig;

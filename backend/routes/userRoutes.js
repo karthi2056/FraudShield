@@ -1,17 +1,17 @@
-const express = require('express');
+import express from "express";
+import { createUser, getUsers, getUserById, updateUser, deleteUser } from "../controllers/userController.js";
+import validateUser from "../middleware/validateUser.js";
+import authMiddleware from "../middleware/authMiddleware.js";
+import requireRole from "../middleware/requireRole.js";
+
+
 const router = express.Router();
 
-const {
-    createUser,
-    getUsers,
-    getUserById,
-    updateUser,
-    deleteUser
-} = require('../controllers/userController');
 
-const validateUser = require('../middleware/validateUser');
-const authMiddleware = require('../middleware/authMiddleware');
-const requireRole = require('../middleware/requireRole');
+
+
+
+
 
 router.use(authMiddleware, requireRole('admin'));
 
@@ -21,4 +21,4 @@ router.get('/:id', getUserById);
 router.put('/:id', validateUser, updateUser);
 router.delete('/:id', deleteUser);
 
-module.exports = router;
+export default router;

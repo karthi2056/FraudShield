@@ -1,8 +1,14 @@
-const mongoose = require('mongoose');
-const FraudAlert = require('../models/FraudAlert');
-const AuditLog = require('../models/AuditLog');
-const BankAccount = require('../models/BankAccount');
-const { approveHeldPayment, rejectHeldPayment } = require('../services/paymentService');
+import mongoose from "mongoose";
+import FraudAlert from "../models/FraudAlert.js";
+import AuditLog from "../models/AuditLog.js";
+import BankAccount from "../models/BankAccount.js";
+import { approveHeldPayment, rejectHeldPayment } from "../services/paymentService.js";
+
+
+
+
+
+
 
 const getAlerts = async (req, res, next) => {
     try {
@@ -155,7 +161,8 @@ const getAuditLogs = async (req, res, next) => {
     }
 };
 
-module.exports = {
+export { getAlerts, getAlert, reviewAlert, setAccountStatus, getAuditLogs };
+export default {
     getAlerts,
     getAlert,
     reviewAlert,

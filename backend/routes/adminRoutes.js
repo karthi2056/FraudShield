@@ -1,12 +1,12 @@
-const express = require('express');
-const authMiddleware = require('../middleware/authMiddleware');
-const requireRole = require('../middleware/requireRole');
-const {
-    getDashboard,
-    getCustomers,
-    getAccounts,
-    getTransactions
-} = require('../controllers/adminController');
+import express from "express";
+import authMiddleware from "../middleware/authMiddleware.js";
+import requireRole from "../middleware/requireRole.js";
+import { getDashboard, getCustomers, getAccounts, getTransactions } from "../controllers/adminController.js";
+
+
+
+
+
 
 const router = express.Router();
 
@@ -17,4 +17,4 @@ router.get('/customers', getCustomers);
 router.get('/accounts', getAccounts);
 router.get('/transactions', getTransactions);
 
-module.exports = router;
+export default router;

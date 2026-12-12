@@ -1,8 +1,14 @@
-const crypto = require('crypto');
-const Transaction = require('../models/Transaction');
-const FraudAlert = require('../models/FraudAlert');
-const Beneficiary = require('../models/Beneficiary');
-const getAiProviderConfig = require('../config/ai');
+import crypto from "crypto";
+import Transaction from "../models/Transaction.js";
+import FraudAlert from "../models/FraudAlert.js";
+import Beneficiary from "../models/Beneficiary.js";
+import getAiProviderConfig from "../config/ai.js";
+
+
+
+
+
+
 
 const numberEnv = (name, fallback) => {
     const value = Number(process.env[name]);
@@ -171,7 +177,8 @@ const createFraudAlert = async ({ transaction, customer, result }) => {
     });
 };
 
-module.exports = {
+export { evaluateFraud, createFraudAlert, getRiskLevel };
+export default {
     evaluateFraud,
     createFraudAlert,
     getRiskLevel

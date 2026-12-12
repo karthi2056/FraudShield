@@ -1,10 +1,18 @@
-const mongoose = require('mongoose');
-const BankAccount = require('../models/BankAccount');
-const Transaction = require('../models/Transaction');
-const LedgerEntry = require('../models/LedgerEntry');
-const IdempotencyRecord = require('../models/IdempotencyRecord');
-const crypto = require('crypto');
-const { evaluateFraud, createFraudAlert } = require('./fraudEngine');
+import mongoose from "mongoose";
+import BankAccount from "../models/BankAccount.js";
+import Transaction from "../models/Transaction.js";
+import LedgerEntry from "../models/LedgerEntry.js";
+import IdempotencyRecord from "../models/IdempotencyRecord.js";
+import crypto from "crypto";
+import { evaluateFraud, createFraudAlert } from "./fraudEngine.js";
+
+
+
+
+
+
+
+
 
 const isReplicaSet = () => {
     const topologyType = mongoose.connection.client?.topology?.description?.type;
@@ -348,7 +356,8 @@ const rejectHeldPayment = async ({ transactionId }) => {
     return transaction;
 };
 
-module.exports = {
+export { sendPayment, parseAmountPaise, approveHeldPayment, rejectHeldPayment };
+export default {
     sendPayment,
     parseAmountPaise,
     approveHeldPayment,

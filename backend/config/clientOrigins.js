@@ -6,4 +6,4 @@ const clientOrigins = (
     .map((origin) => origin.trim())
     .filter(Boolean);
 
-module.exports = clientOrigins;
+export default clientOrigins;

@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
 
 const bankAccountSchema = new mongoose.Schema({
     user: {
@@ -47,4 +47,4 @@ const bankAccountSchema = new mongoose.Schema({
 
 bankAccountSchema.index({ user: 1, status: 1 });
 
-module.exports = mongoose.model('BankAccount', bankAccountSchema);
+export default mongoose.model("BankAccount", bankAccountSchema);

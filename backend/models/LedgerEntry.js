@@ -1,4 +1,6 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
+
+
 
 const ledgerEntrySchema = new mongoose.Schema({
     transaction: {
@@ -47,4 +49,4 @@ const ledgerEntrySchema = new mongoose.Schema({
 
 ledgerEntrySchema.index({ transaction: 1, direction: 1 }, { unique: true });
 
-module.exports = mongoose.model('LedgerEntry', ledgerEntrySchema);
+export default mongoose.model('LedgerEntry', ledgerEntrySchema);

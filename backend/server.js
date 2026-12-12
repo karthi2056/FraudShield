@@ -1,15 +1,27 @@
-require('dotenv').config();
+import 'dotenv/config';
+import http from "http";
+import jwt from "jsonwebtoken";
+import { Server } from "socket.io";
+import connectDB from "./config/db.js";
+import app from "./app.js";
+import clientOrigins from "./config/clientOrigins.js";
+import User from "./models/User.js";
+import ChatMessage from "./models/ChatMessage.js";
+import logger from "./config/logger.js";
+import { WORKSPACE_ROOM } from "./services/workspaceActivity.js";
 
-const http = require('http');
-const jwt = require('jsonwebtoken');
-const { Server } = require('socket.io');
-const connectDB = require('./config/db');
-const app = require('./app');
-const clientOrigins = require('./config/clientOrigins');
-const User = require('./models/User');
-const ChatMessage = require('./models/ChatMessage');
-const logger = require('./config/logger');
-const { WORKSPACE_ROOM } = require('./services/workspaceActivity');
+
+
+
+
+
+
+
+
+
+
+
+
 
 const PORT = process.env.PORT || 5000;
 const server = http.createServer(app);

@@ -1,17 +1,18 @@
+import express from "express";
+import { createTransaction, getTransactions, updateTransaction, deleteTransaction } from "../controllers/transactionController.js";
+import validateTransaction from "../middleware/validateTransaction.js";
+import authMiddleware from "../middleware/authMiddleware.js";
+import requireRole from "../middleware/requireRole.js";
 
-const express = require('express');
+
+
 const router = express.Router();
 
-const {
-    createTransaction,
-    getTransactions,
-    updateTransaction,
-    deleteTransaction
-} = require('../controllers/transactionController');
 
-const validateTransaction = require('../middleware/validateTransaction');
-const authMiddleware = require('../middleware/authMiddleware');
-const requireRole = require('../middleware/requireRole');
+
+
+
+
 
 router.use(authMiddleware, requireRole('customer', 'member', 'admin'));
 
@@ -20,4 +21,4 @@ router.post('/', requireRole('admin'), validateTransaction, createTransaction);
 router.put('/:id', requireRole('admin'), validateTransaction, updateTransaction);
 router.delete('/:id', requireRole('admin'), deleteTransaction);
 
-module.exports = router;
+export default router;

@@ -1,15 +1,21 @@
-const upload = require('../middleware/upload');
+import upload from "../middleware/upload.js";
+import { uploadTaskAttachment } from "../controllers/taskAttachmentController.js";
+import express from "express";
+import taskController from "../controllers/taskController.js";
+import authMiddleware from "../middleware/authMiddleware.js";
+import requireRole from "../middleware/requireRole.js";
+import aiRateLimit from "../middleware/aiRateLimit.js";
 
-const {
-    uploadTaskAttachment
-} = require('../controllers/taskAttachmentController');
 
-const express = require('express');
+
+
+
+
 const router = express.Router();
-const taskController = require('../controllers/taskController');
-const authMiddleware = require('../middleware/authMiddleware');
-const requireRole = require('../middleware/requireRole');
-const aiRateLimit = require('../middleware/aiRateLimit');
+
+
+
+
 
 router.use(authMiddleware, requireRole('customer', 'member', 'admin'));
 
@@ -19,4 +25,4 @@ router.put('/:id', taskController.updateTask);
 router.delete('/:id', taskController.deleteTask);
 router.post('/:id/attachment', upload.single('attachment'), uploadTaskAttachment);
 router.post('/:id/summarize', aiRateLimit, taskController.summarizeTask);
-module.exports = router;
+export default router;
