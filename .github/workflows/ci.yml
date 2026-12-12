@@ -14,8 +14,8 @@ permissions:
   contents: read
 
 jobs:
-  test-and-build:
-    name: Vitest and Build
+  frontend-tests:
+    name: Frontend Vitest Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -28,14 +28,39 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install Dependencies
+      - name: Install Frontend Dependencies
         run: npm ci
 
-      - name: Run Tests
+      - name: Run Frontend Tests
         run: npm test
 
-      - name: Build
+      - name: Build Frontend
         run: npm run build
+
+  backend-tests:
+    name: Backend Jest Tests
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install Backend Dependencies
+        run: npm ci
+
+      - name: Run Backend Tests
+        run: npm test
 
   snyk-security:
     name: Snyk Security Scan
@@ -49,15 +74,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
-      - name: Install Dependencies
+      - name: Install Frontend Dependencies
         run: npm ci
+
+      - name: Install Backend Dependencies
+        run: npm ci --prefix backend
 
       - name: Install Snyk
         run: npm install --global snyk
 
-      - name: Snyk Test
+      - name: Snyk Security Scan
         run: snyk test --all-projects
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}

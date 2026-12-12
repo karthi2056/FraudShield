@@ -5,10 +5,14 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+
   test: {
     globals: true,
     environment: "jsdom",
     setupFiles: "./src/test/setup.js",
     css: true,
+
+    // Run only frontend tests
+    include: ["src/test/**/*.test.{js,jsx,ts,tsx}"],
   },
 });
